@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hasil Pemampatan Citra Fraktal</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Hasil Pemampatan Fraktal Anda</h1>
+        <p>Lihat perbandingan citra dan data matriks transformasi.</p>
+      </header>
+
+      <main class="result-section">
+        <div class="image-comparison">
+          <div class="image-box">
+            <h2>Citra Asli</h2>
+            <img
+              src="{{ original_image }}"
+              alt="Citra Asli yang diunggah"
+              class="image-display"
+            />
+          </div>
+          <div class="image-box">
+            <h2>Citra Terkompresi</h2>
+            <img
+              src="{{ compressed_image }}"
+              alt="Citra Terkompresi Fraktal"
+              class="image-display compressed-effect"
+            />
+          </div>
+        </div>
+
+        <a href="{{ compressed_image }}" download class="download-button">
+          Unduh Citra Terkompresi
+        </a>
+
+        <div class="explanation-container">
+          <div class="explanation-box compression-explanation">
+            <h3>Penjelasan Hasil Pemampatan</h3>
+            <p>
+              Pemampatan Fraktal bekerja dengan mencari bagian-bagian citra
+              (Domain Block) yang sangat mirip dengan bagian citra lainnya
+              (Range Block), setelah diterapkan transformasi sederhana seperti
+              pergeseran, rotasi, atau perubahan kecerahan.
+            </p>
+            <p>
+              Citra terkompresi yang Anda lihat di sebelah kanan adalah hasil
+              **rekonstruksi** dari kode fraktal. Keunggulan utamanya adalah
+              citra dapat diperbesar tanpa kehilangan detail yang signifikan
+              (resolusi independen), sebuah karakteristik unik dari struktur
+              fraktal.
+            </p>
+          </div>
+        </div>
+
+        <div class="matrix-data-box">
+          <h2>Angka Matriks Transformasi Fraktal (Kode IFS)</h2>
+          <pre class="matrix-code">{{ matrix_data }}</pre>
+        </div>
+
+        <div class="explanation-container">
+          <div class="explanation-box matrix-explanation">
+            <h3>Penjelasan Angka Matriks (Kode IFS)</h3>
+            <p>
+              Matriks di atas adalah Kode Sistem Fungsi Berulang (IFS), yang
+              merupakan representasi kompresi dari citra Anda. Ini adalah satu
+              set transformasi affine yang menyimpan instruksi untuk menggambar
+              kembali citra.
+            </p>
+            <p>
+              Setiap baris matriks merepresentasikan transformasi yang digunakan
+              untuk memetakan satu Domain Block ke Range Block yang bersesuaian.
+              Elemen-elemen ini biasanya mewakili koefisien kontraksi, rotasi,
+              pergeseran (translasi), dan offset kecerahan/kontras.
+            </p>
+          </div>
+        </div>
+
+        <a href="{{ url_for('index') }}" class="back-button"
+          >← Kompres Citra Lain</a
+        >
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pemampatan Citra Fraktal | Upload</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Pemampatan Citra Metode Fraktal</h1>
+        <p>
+          Unggah citra Anda untuk diolah menggunakan metode pemampatan fraktal.
+        </p>
+      </header>
+
+      {% with messages = get_flashed_messages() %} {% if messages %}
+      <div class="flash-messages">
+        {% for message in messages %}
+        <p class="error-message">{{ message }}</p>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %}
+
+      <main class="upload-section">
+        <form method="POST" enctype="multipart/form-data">
+          <div class="file-upload-box">
+            <input
+              type="file"
+              name="file"
+              id="file-input"
+              required
+              accept="image/png, image/jpeg"
+            />
+
+            <label for="file-input" class="custom-file-upload">
+              <i class="icon-upload"></i> Pilih File Citra
+            </label>
+
+            <span id="file-name">Belum ada file terpilih</span>
+          </div>
+
+          <button type="submit" class="compress-button">
+            Kompres Citra Fraktal
+          </button>
+        </form>
+      </main>
+    </div>
+
+    <script>
+      // Skrip untuk menampilkan nama file yang dipilih secara dinamis
+      document.getElementById("file-input").onchange = function () {
+        // Cek jika ada file yang dipilih
+        if (this.files.length > 0) {
+          document.getElementById("file-name").textContent = this.files[0].name;
+        } else {
+          document.getElementById("file-name").textContent =
+            "Belum ada file terpilih";
+        }
+      };
+    </script>
+  </body>
+</html>

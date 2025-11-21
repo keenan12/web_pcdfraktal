@@ -1,0 +1,301 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
+
+:root {
+  --primary-color: #66a3d2;
+  --secondary-color: #2ecc71;
+  --text-color: #ecf0f1;
+  --background-dark: #2c3e50;
+  --card-background: #34495e;
+  --code-background: #202d38;
+  --border-color: #5c6f81;
+  --error-color: #e74c3c;
+  --border-radius: 10px;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--background-dark);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  padding: 40px 20px;
+  background-color: #2f4050;
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: var(--secondary-color);
+  margin-bottom: 5px;
+}
+
+header p {
+  font-weight: 300;
+  margin-bottom: 30px;
+  color: #bdc3c7;
+}
+
+.flash-messages {
+  margin-bottom: 20px;
+}
+
+.error-message {
+  background-color: var(--error-color);
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.upload-section {
+  padding: 30px;
+  background-color: var(--card-background);
+  border-radius: var(--border-radius);
+  margin-bottom: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.file-upload-box {
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 40px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.file-upload-box:hover {
+  background-color: rgba(102, 163, 210, 0.1);
+  border-color: var(--primary-color);
+}
+
+.file-upload-box input[type="file"] {
+  display: none;
+}
+
+.custom-file-upload {
+  display: inline-block;
+  padding: 15px 30px;
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+.custom-file-upload:hover {
+  background-color: #538cb8;
+  transform: translateY(-2px);
+}
+
+#file-name {
+  display: block;
+  margin-top: 15px;
+  font-style: italic;
+  color: #bdc3c7;
+}
+
+.icon-upload::before {
+  content: "⬆️";
+  margin-right: 10px;
+}
+
+.result-section {
+  padding: 30px;
+  background-color: var(--card-background);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.image-comparison {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.image-box {
+  flex: 1;
+  background-color: var(--code-background);
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.image-box h2 {
+  color: var(--primary-color);
+  font-size: 1.5em;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.image-display {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  transition: all 0.5s ease;
+}
+
+.compressed-effect {
+  box-shadow: 0 0 10px var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+.explanation-container {
+  text-align: left;
+  margin: 30px 0;
+}
+
+.explanation-box {
+  background-color: var(--code-background);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.explanation-box h3 {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: var(--secondary-color);
+  margin-top: 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 15px;
+}
+
+.explanation-box p {
+  font-size: 0.95em;
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+.matrix-explanation {
+  border-left: 5px solid var(--primary-color);
+  margin-top: 20px;
+}
+
+.compression-explanation {
+  border-left: 5px solid var(--secondary-color);
+}
+
+.matrix-data-box {
+  text-align: left;
+  background-color: var(--code-background);
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+  margin-bottom: 30px;
+  border-left: 5px solid var(--secondary-color);
+}
+
+.matrix-data-box h2 {
+  color: var(--secondary-color);
+  font-size: 1.3em;
+  margin-top: 0;
+}
+
+.matrix-code {
+  background-color: #1a2531;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 0.9em;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.note {
+  font-size: 0.85em;
+  color: #bdc3c7;
+  margin-top: 10px;
+}
+
+.compress-button,
+.back-button,
+.download-button {
+  padding: 12px 25px;
+  font-size: 1.1em;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s, box-shadow 0.3s;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 20px;
+}
+
+.compress-button,
+.download-button {
+  background-color: var(--secondary-color);
+  color: var(--background-dark);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+}
+
+.compress-button:hover,
+.download-button:hover {
+  background-color: #27ae60;
+  transform: scale(1.02);
+}
+
+.download-button {
+  padding: 15px 30px;
+  margin: 20px 0 40px 0;
+  box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+}
+
+.back-button {
+  background-color: var(--border-color);
+  color: var(--text-color);
+}
+
+.back-button:hover {
+  background-color: #4a5d6f;
+}
+
+@media (max-width: 768px) {
+  .image-comparison {
+    flex-direction: column;
+  }
+
+  .image-box {
+    margin-bottom: 20px;
+  }
+
+  .container {
+    padding: 20px 10px;
+  }
+
+  header h1 {
+    font-size: 2em;
+  }
+
+  .compress-button,
+  .back-button,
+  .download-button {
+    font-size: 1em;
+    padding: 10px 20px;
+  }
+
+  .download-button {
+    padding: 12px 25px;
+  }
+}
